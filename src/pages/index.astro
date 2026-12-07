@@ -30,7 +30,14 @@ const instagram = site.socials.find((social) => social.network === 'instagram')
   <main id="main">
     <Hero />
     <Proof stats={site.stats} />
-    <Videos videos={site.videos} moreClipsUrl={instagram?.url ?? site.socials[0].url} />
+    <Videos
+      id="videos"
+      index="01"
+      label="Videos"
+      title="Presentes en tus grandes eventos"
+      videos={site.videos}
+      moreClipsUrl={instagram?.url ?? site.socials[0].url}
+    />
     <Services />
     <Process included={site.included} />
     <Testimonials testimonials={site.testimonials} />
