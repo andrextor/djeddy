@@ -80,6 +80,7 @@ export interface SiteConfig {
   testimonials: readonly Testimonial[]
   /** Shown as 9:16 cards; real-event clips first */
   videos: readonly Video[]
+  weddingVideos: readonly Video[]
 }
 
 /** Set to false once the client's real data replaces the sample values below; release builds refuse it. */
@@ -132,14 +133,6 @@ export const site = {
     },
     {
       kind: 'file',
-      src: '/videos/dj-eddy-celebracion-de-boda.mp4',
-      poster: weddingPoster,
-      title: 'Celebración de boda',
-      duration: '0:52',
-      uploadDate: '2026-12-07',
-    },
-    {
-      kind: 'file',
       src: '/videos/dj-eddy-evento-en-vivo-1.mp4',
       poster: eventLive1Poster,
       title: 'Evento en vivo en Cali',
@@ -169,6 +162,16 @@ export const site = {
       title: 'Háblame Carangano',
       duration: '3:39',
       uploadDate: '2025-04-09',
+    },
+  ],
+  weddingVideos: [
+    {
+      kind: 'file',
+      src: '/videos/dj-eddy-celebracion-de-boda.mp4',
+      poster: weddingPoster,
+      title: 'Primer baile y pista llena',
+      duration: '0:52',
+      uploadDate: '2026-12-07',
     },
   ],
 } as const satisfies SiteConfig

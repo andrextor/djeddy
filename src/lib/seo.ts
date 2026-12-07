@@ -72,7 +72,7 @@ export const buildJsonLd = (
   '@graph': [
     business(site, siteUrl, ogImageUrl, logoUrl),
     website(site, siteUrl),
-    ...site.videos.map((item) => video(siteUrl, item)),
+    ...[...site.videos, ...site.weddingVideos].map((item) => video(siteUrl, item)),
   ],
 })
 

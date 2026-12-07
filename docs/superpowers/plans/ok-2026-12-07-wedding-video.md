@@ -71,3 +71,8 @@ Blocked until Iván re-sends the two short clips to `src/assets/`.
 8. **`chore(release): 0.6.0`.** Reset the previous release commit, then:
    - `CHANGELOG.md` `Added`: the Bodas section with three clips and the nav link.
    - `Changed`: video cards capped to the screen height on laptops.
+
+### Deviations (2026-12-07)
+
+- Task 6 caps the ≥ 1440 px columns as well (`calc((100svh - 280px) * 9 / 16)`). On a wide but short screen (1920 × 713) the 5-column cards were 333 × 592. They are now 244 × 433.
+- Task 7 is split. **7a** (now): the Bodas section, nav and renumbering, with the 0:52 clip. **7b** (when Iván re-sends the clips): encode the two short clips and add them to `weddingVideos`. Then the zip is deleted and the release runs.

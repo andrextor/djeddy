@@ -20,7 +20,7 @@ const logoUrl = new URL(logo.src, Astro.site).href
 const siteUrl = new URL('/', Astro.site).href
 const jsonLd = serializeJsonLd(buildJsonLd(site, siteUrl, ogImageUrl, logoUrl))
 // Contact's number stays consecutive while the testimonials section is hidden.
-const contactIndex = site.testimonials.length > 0 ? '05' : '04'
+const contactIndex = site.testimonials.length > 0 ? '06' : '05'
 const instagram = site.socials.find((social) => social.network === 'instagram')
 ---
 
@@ -38,6 +38,7 @@ const instagram = site.socials.find((social) => social.network === 'instagram')
       videos={site.videos}
       moreClipsUrl={instagram?.url ?? site.socials[0].url}
     />
+    <Videos id="bodas" index="02" label="Bodas" title="Tu boda, con la pista llena" videos={site.weddingVideos} />
     <Services />
     <Process included={site.included} />
     <Testimonials testimonials={site.testimonials} />

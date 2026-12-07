@@ -53,6 +53,7 @@ test('buildJsonLd links videos to the business entity', () => {
         uploadDate: '2026-01-02',
       },
     ],
+    weddingVideos: [{ kind: 'youtube', youtubeId: 'c', title: 'C', uploadDate: '2026-01-03' }],
   } as const
   const json = buildJsonLd(
     site,
@@ -64,12 +65,13 @@ test('buildJsonLd links videos to the business entity', () => {
   assert.ok(Array.isArray(graph))
   assert.deepEqual(
     graph.map((node: Record<string, unknown>) => node['@type']),
-    ['EntertainmentBusiness', 'WebSite', 'VideoObject', 'VideoObject'],
+    ['EntertainmentBusiness', 'WebSite', 'VideoObject', 'VideoObject', 'VideoObject'],
   )
   const business = graph[0] as Record<string, unknown>
   assert.equal(business.logo, 'https://djeddy.test/logo.png')
   const fileVideo = graph[3] as Record<string, unknown>
   assert.equal(fileVideo.contentUrl, 'https://djeddy.test/videos/b.mp4')
+  assert.equal((graph[4] as Record<string, unknown>).name, 'C')
 })
 
 test('serializeJsonLd escapes closing script tags', () => {
