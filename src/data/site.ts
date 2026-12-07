@@ -1,4 +1,5 @@
 import activationPoster from '@/assets/dj-eddy-activacion-de-marca-poster.jpg'
+import weddingPoster from '@/assets/dj-eddy-celebracion-de-boda-poster.jpg'
 import eventLive1Poster from '@/assets/dj-eddy-evento-en-vivo-1-poster.jpg'
 import eventLive2Poster from '@/assets/dj-eddy-evento-en-vivo-2-poster.jpg'
 import hablamePoster from '@/assets/dj-eddy-hablame-carangano-poster.jpg'
@@ -128,6 +129,14 @@ export const site = {
       title: 'Haz que tu evento se sienta diferente',
       duration: '0:24',
       uploadDate: '2026-10-08',
+    },
+    {
+      kind: 'file',
+      src: '/videos/dj-eddy-celebracion-de-boda.mp4',
+      poster: weddingPoster,
+      title: 'Celebración de boda',
+      duration: '0:52',
+      uploadDate: '2026-12-07',
     },
     {
       kind: 'file',
