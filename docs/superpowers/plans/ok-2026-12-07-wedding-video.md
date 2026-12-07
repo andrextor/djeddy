@@ -34,3 +34,40 @@ Spec: [`specs/2026-12-07-wedding-video-design.md`](../specs/2026-12-07-wedding-v
      - `Added`: the wedding clip.
      - `Changed`: the desktop grid (3 columns with the "Más clips" bar at every desktop width).
    - `package.json`: version 0.6.0.
+
+## Revision 1: "Bodas" section (waiting for Iván's OK)
+
+Spec: see "Revision 1" in the spec. Tasks 1–3 above are committed (`e63f6e2`, `d98bf2d`, `dd1db3f`), and task 4 is `8538512`. The release commit is redone at the end.
+
+Blocked until Iván re-sends the two short clips to `src/assets/`.
+
+5. **`revert: 3-column desktop grid with more-clips bar`.** `git revert dd1db3f`: Videos is back to the 0.5.0 grid.
+6. **`feat(videos): reusable section with height-capped cards`.**
+   - `src/components/Videos.astro`:
+     - props `id`, `index`, `label`, `title`, optional `moreClipsUrl`;
+     - the facade script binds each button once (`data-bound`);
+     - in the 1024–1439 px range, columns are capped at `calc((100svh - 280px) * 9 / 16)`.
+   - `src/pages/index.astro`: pass the Videos props.
+   - Check:
+     - the page is unchanged at 390 px;
+     - at 1280 × 800 a card is ≤ 520 px tall.
+7. **`feat(weddings): Bodas section with three clips`.**
+   - Encode the two short clips into `public/videos/dj-eddy-boda-microfono.mp4` and `dj-eddy-boda-palabras.mp4`, and add their posters to `src/assets/`.
+   - `src/data/site.ts`:
+     - add `weddingVideos` (3 entries) to the type and the data;
+     - move the 0:52 clip there with the title "Primer baile y pista llena".
+   - `src/lib/seo.ts`: emit `VideoObject`s for `weddingVideos` too. `src/lib/lib.test.ts`: add `weddingVideos` to the fixture and assert that it is in the graph.
+   - `src/pages/index.astro`: a second `<Videos>` with `id="bodas"`, `index="02"`, label "Bodas", title "Tu boda, con la pista llena", and no `moreClipsUrl`.
+   - `Services.astro` 02 → 03, `Process.astro` 03 → 04, `Testimonials.astro` 04 → 05, and `contactIndex` becomes 05/06.
+   - `src/components/Header.astro`: add `{ href: '#bodas', label: 'Bodas' }`.
+   - Delete the zip.
+   - Check:
+     - JSON-LD has 8 `VideoObject`s;
+     - there is no `<video>` or `<iframe>` before a tap;
+     - the h2 order is unchanged;
+     - at 390 px the Bodas row swipes and the 4-link menu works;
+     - at 1280 × 800 and 1455 × 800 no card is covered by the header;
+     - clicking a card starts exactly one player.
+8. **`chore(release): 0.6.0`.** Reset the previous release commit, then:
+   - `CHANGELOG.md` `Added`: the Bodas section with three clips and the nav link.
+   - `Changed`: video cards capped to the screen height on laptops.

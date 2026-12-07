@@ -61,3 +61,41 @@ At 390 px:
 - The two short clips (they can go on Instagram).
 - Tabs by event type (see decision 2).
 - Higher-resolution masters from Eddy.
+
+## Revision 1: a "Bodas" section (2026-12-07)
+
+Replaces decisions 1, 2, 3, 6 and 7 above, and the out-of-scope line about the two short clips.
+
+**Why.** Decision 7 put 6 cards in 3 columns at every desktop width. On Iván's laptop (about 1455 × 800 px of viewport) a 344 × 611 card fills the screen and the header covers it, the same problem as on 2026-11-24. Iván also does not want to pack every clip into one section ("para no juntar ese poco ahí"). Weddings are the first service, so they get their own section.
+
+### Decisions
+
+1. **All three wedding clips go on the page,** in a new section after Videos:
+
+   | Order | Clip | Title (proposed) | Length |
+   |---|---|---|---|
+   | 1 | `dj-eddy-celebracion-de-boda.mp4` (already encoded) | Primer baile y pista llena | 0:52 |
+   | 2 | `dj-eddy-boda-microfono.mp4` (from `… 1.40.58 PM`) | Con los novios en el micrófono | 0:16 |
+   | 3 | `dj-eddy-boda-palabras.mp4` (from `… 1.41.10 PM`) | Palabras para los novios | 0:17 |
+
+   Same encode settings. Each poster is one frame chosen when encoding (Eddy or the couple, no faces in close-up of guests). Iván re-sends the two short sources: the zip and the scratch copies were deleted after the first encode.
+2. **Section "Bodas".** `SectionHeading` index `02`, label "Bodas", title **"Tu boda, con la pista llena"**, `id="bodas"`. The sections after it shift by one: Eventos 03, Cómo trabajo 04, Testimonios 05 (hidden while empty), Contacto 05/06.
+3. **Navigation:** Videos · **Bodas** · Eventos · Contacto (desktop links and the mobile menu share one list).
+4. **Videos section goes back to 0.5.0:** the 5 earlier clips in their old order, 5 columns with the "Más clips" bar at ≥ 1440 px. The wedding clip leaves this section.
+5. **One component, two instances.** `Videos.astro` takes `id`, `index`, `label`, `title` and an optional `moreClipsUrl` (Bodas has no "Más clips" card). The facade script binds each button once (`data-bound`), because the inline script now appears twice on the page.
+6. **Data.** `site.ts` gets `weddingVideos: readonly Video[]` next to `videos`. JSON-LD emits a `VideoObject` for both lists: 8 in total. The `buildJsonLd` test fixture adds `weddingVideos`.
+7. **Desktop size: a card never fills the screen.** In the 3-column range (1024–1439 px) each column is at most `calc((100svh - 280px) * 9 / 16)` wide, so a card is at most `100svh - 280px` tall: 520 px on an 800 px tall screen, with the header and some page visible around it. At ≥ 1440 px both sections use 5 columns of about 240 × 430 px, so Bodas shows 3 cards of the same size as Videos, aligned left under the heading.
+
+### Mobile (revision)
+
+At 390 px:
+
+- Bodas is a swipe row like Videos: 240 px cards, the next one peeking in, the "Desliza →" hint.
+- The mobile menu lists 4 links, each ≥ 44 px tall.
+- The three clips play inline with sound after a tap; only one plays at a time across both sections.
+
+### Alternatives rejected (revision)
+
+- **Two groups inside one Videos section.** Iván: too much in one place.
+- **6 columns at ≥ 1440 px.** Not needed once weddings leave the section.
+- **Tabs by event type.** Still too little material, and they need JavaScript.
