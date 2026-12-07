@@ -300,7 +300,7 @@ const facadeData = (video: Video): Record<string, string> =>
       scroll-margin-top: 120px;
     }
     /* Stacked video sections share one section gap, like the rest of the page. */
-    .videos + .videos {
+    .videos ~ .videos {
       padding-top: 0;
     }
     .head {
