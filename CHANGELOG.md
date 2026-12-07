@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-07
+
+### Added
+
+- **A "Bodas" section with three wedding clips:** the first dance, DJ Eddy on the mic with the couple, and the guests on the dance floor. It ends with a "Cotiza tu boda" button that opens WhatsApp with the event type filled in.
+- **"Bodas" in the menu**, between Videos and Eventos.
+
+### Changed
+
+- **Video cards fit the screen on laptops:** a card is never taller than the screen minus the header, so the header no longer covers it.
+
 ## [0.5.0] - 2026-11-24
 
 ### Added
