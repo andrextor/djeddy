@@ -38,7 +38,13 @@ const instagram = site.socials.find((social) => social.network === 'instagram')
       videos={site.videos}
       moreClipsUrl={instagram?.url ?? site.socials[0].url}
     />
-    <Videos id="bodas" index="02" label="Bodas" title="Tu boda, con la pista llena" videos={site.weddingVideos} />
+    <Videos id="bodas" index="02" label="Bodas" title="Tu boda, con la pista llena" videos={site.weddingVideos}
+      quote={{
+        title: '¿Tu boda es la próxima?',
+        text: 'Del primer baile al último tema. Cuéntame la fecha y te respondo el mismo día.',
+        eventType: 'Boda',
+      }}
+    />
     <Services />
     <Process included={site.included} />
     <Testimonials testimonials={site.testimonials} />
