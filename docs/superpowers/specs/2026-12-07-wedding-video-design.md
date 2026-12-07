@@ -99,3 +99,12 @@ At 390 px:
 - **Two groups inside one Videos section.** Iván: too much in one place.
 - **6 columns at ≥ 1440 px.** Not needed once weddings leave the section.
 - **Tabs by event type.** Still too little material, and they need JavaScript.
+
+## Revision 2: what shipped (2026-12-07)
+
+- **Titles** follow what each clip shows: "Primer baile de los novios" (0:52), "En el micrófono con los novios" (0:16, `dj-eddy-boda-microfono.mp4`), "Todos a la pista" (0:17, `dj-eddy-boda-pista.mp4`, which replaces the proposed `…-palabras`). Measured sizes: 5.8, 2.8 and 3.1 MB.
+- **Quote block.** Iván found the 2 empty columns to the right of the 3 wedding cards ugly. The Bodas section ends with a card that says "¿Tu boda es la próxima?", a short line, and a "Cotiza tu boda" WhatsApp button whose message is prefilled with "Tipo: Boda". `QuoteButton` gains an optional `eventType`.
+  - ≥ 1440 px: it spans 2 columns at card height (≈ 504 × 426 at 1455 × 800).
+  - 1024–1439 px: it is a full-width row under the cards.
+  - 390 px: it is the last card of the swipe row, like "Más clips" in Videos.
+- **Spacing.** Stacked video sections share one 128 px gap (`.videos ~ .videos`; `+` does not match, because each section's inline script sits between them). At 390 px the "Desliza →" hint stays on one line.

@@ -76,3 +76,4 @@ Blocked until Iván re-sends the two short clips to `src/assets/`.
 
 - Task 6 caps the ≥ 1440 px columns as well (`calc((100svh - 280px) * 9 / 16)`). On a wide but short screen (1920 × 713) the 5-column cards were 333 × 592. They are now 244 × 433.
 - Task 7 is split. **7a** (now): the Bodas section, nav and renumbering, with the 0:52 clip. **7b** (when Iván re-sends the clips): encode the two short clips and add them to `weddingVideos`. Then the zip is deleted and the release runs.
+- 7b is done, with the titles and file names from spec revision 2. Follow-ups: the quote block (approved by Iván 2026-12-07), the section gap, and the swipe hint. The old release commit was dropped from the unpushed branch, and task 8 is the only release.
