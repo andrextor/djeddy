@@ -35,7 +35,7 @@ Spec: [`specs/2026-12-07-wedding-video-design.md`](../specs/2026-12-07-wedding-v
      - `Changed`: the desktop grid (3 columns with the "Más clips" bar at every desktop width).
    - `package.json`: version 0.6.0.
 
-## Revision 1: "Bodas" section (waiting for Iván's OK)
+## Revision 1: "Bodas" section (approved 2026-12-07)
 
 Spec: see "Revision 1" in the spec. Tasks 1–3 above are committed (`e63f6e2`, `d98bf2d`, `dd1db3f`), and task 4 is `8538512`. The release commit is redone at the end.
 
