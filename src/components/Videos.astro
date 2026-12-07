@@ -2,14 +2,20 @@
 import { Image } from 'astro:assets'
 import type { Video } from '@/data/site'
 import Icon from './Icon.astro'
-import SectionHeading from './SectionHeading.astro'
+import QuoteButton from './QuoteButton.astro'
+import SectionHeading, { type Props as SectionHeadingProps } from './SectionHeading.astro'
 
 export interface Props {
+  id: string
+  index: SectionHeadingProps['index']
+  label: string
+  title: string
   videos: readonly Video[]
-  moreClipsUrl: string
+  moreClipsUrl?: string
+  quote?: { title: string; text: string; eventType: string }
 }
 
-const { videos, moreClipsUrl } = Astro.props
+const { id, index, label, title, videos, moreClipsUrl, quote } = Astro.props
 const embedUrl = (id: string): string => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`
 const thumbnailUrl = (id: string): string => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 const facadeData = (video: Video): Record<string, string> =>
@@ -18,13 +24,13 @@ const facadeData = (video: Video): Record<string, string> =>
     : { 'data-video': video.src }
 ---
 
-<section id="videos" class="videos" aria-labelledby="videos-title">
+<section id={id} class="videos" aria-labelledby={`${id}-title`}>
   <div class="head">
     <SectionHeading
-      index="01"
-      label="Videos"
-      title="Presentes en tus grandes eventos"
-      id="videos-title"
+      index={index}
+      label={label}
+      title={title}
+      id={`${id}-title`}
     />
     <span class="swipe" aria-hidden="true">Desliza →</span>
   </div>
@@ -52,6 +58,18 @@ const facadeData = (video: Video): Record<string, string> =>
       ))
     }
 
+    {
+      quote && (
+        <div class="aside">
+          <div>
+            <p class="aside-title">{quote.title}</p>
+            <p class="aside-text">{quote.text}</p>
+          </div>
+          <QuoteButton label="Cotiza tu boda" eventType={quote.eventType} />
+        </div>
+      )
+    }
+    {moreClipsUrl && (
     <a class="more" href={moreClipsUrl} target="_blank" rel="noopener">
       <Icon name="arrow-up-right" size={28} />
       <div>
@@ -59,12 +77,15 @@ const facadeData = (video: Video): Record<string, string> =>
         <span class="more-sub">Instagram · TikTok · YouTube</span>
       </div>
     </a>
+    )}
   </div>
 </section>
 
 <script is:inline>
   // Facade: the YouTube player (~1 MB of third-party JS) or the MP4 loads only when a viewer asks for it.
-  for (const facade of document.querySelectorAll('.facade')) {
+  // This inline script renders once per section, so each facade is bound only once.
+  for (const facade of document.querySelectorAll('.facade:not([data-bound])')) {
+    facade.dataset.bound = ''
     facade.addEventListener('click', () => {
       let player
       if (facade.dataset.embed) {
@@ -115,6 +136,8 @@ const facadeData = (video: Video): Record<string, string> =>
     padding: 0 var(--gutter);
   }
   .swipe {
+    flex: 0 0 auto;
+    white-space: nowrap;
     padding-bottom: 6px;
     font-size: 12px;
     font-weight: 600;
@@ -261,6 +284,34 @@ const facadeData = (video: Video): Record<string, string> =>
     background: var(--gradient-gold);
     color: var(--color-on-accent);
   }
+  .aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 22px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-default);
+    background: var(--gradient-card);
+  }
+  .aside > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .aside-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+  .aside-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
   .more:hover {
     color: var(--color-on-accent);
     filter: brightness(1.06);
@@ -289,6 +340,10 @@ const facadeData = (video: Video): Record<string, string> =>
       padding: var(--section-gap) var(--gutter);
       scroll-margin-top: 120px;
     }
+    /* Stacked video sections share one section gap, like the rest of the page. */
+    .videos ~ .videos {
+      padding-top: 0;
+    }
     .head {
       padding: 0;
     }
@@ -297,7 +352,8 @@ const facadeData = (video: Video): Record<string, string> =>
     }
     .layout {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      /* A card is never taller than the viewport minus the header and some page around it. */
+      grid-template-columns: repeat(3, min(calc((100% - 48px) / 3), calc((100svh - 280px) * 9 / 16)));
       max-width: 1080px;
       gap: 24px;
       padding: 0;
@@ -313,12 +369,30 @@ const facadeData = (video: Video): Record<string, string> =>
     .more-sub {
       font-size: 14px;
     }
+    .layout > .aside {
+      grid-column: 1 / -1;
+      aspect-ratio: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 40px;
+    }
   }
 
   @media (min-width: 1440px) {
     .layout {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(5, min(calc((100% - 96px) / 5), calc((100svh - 280px) * 9 / 16)));
       max-width: none;
+    }
+    .layout > .aside {
+      grid-column: span 2;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 40px;
+    }
+    .aside-title {
+      font-size: 36px;
     }
     .layout > .more {
       grid-column: 1 / -1;

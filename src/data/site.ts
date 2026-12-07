@@ -1,4 +1,7 @@
 import activationPoster from '@/assets/dj-eddy-activacion-de-marca-poster.jpg'
+import weddingMicPoster from '@/assets/dj-eddy-boda-microfono-poster.jpg'
+import weddingFloorPoster from '@/assets/dj-eddy-boda-pista-poster.jpg'
+import weddingPoster from '@/assets/dj-eddy-celebracion-de-boda-poster.jpg'
 import eventLive1Poster from '@/assets/dj-eddy-evento-en-vivo-1-poster.jpg'
 import eventLive2Poster from '@/assets/dj-eddy-evento-en-vivo-2-poster.jpg'
 import hablamePoster from '@/assets/dj-eddy-hablame-carangano-poster.jpg'
@@ -79,6 +82,7 @@ export interface SiteConfig {
   testimonials: readonly Testimonial[]
   /** Shown as 9:16 cards; real-event clips first */
   videos: readonly Video[]
+  weddingVideos: readonly Video[]
 }
 
 /** Set to false once the client's real data replaces the sample values below; release builds refuse it. */
@@ -160,6 +164,32 @@ export const site = {
       title: 'Háblame Carangano',
       duration: '3:39',
       uploadDate: '2025-04-09',
+    },
+  ],
+  weddingVideos: [
+    {
+      kind: 'file',
+      src: '/videos/dj-eddy-celebracion-de-boda.mp4',
+      poster: weddingPoster,
+      title: 'Primer baile de los novios',
+      duration: '0:52',
+      uploadDate: '2026-12-07',
+    },
+    {
+      kind: 'file',
+      src: '/videos/dj-eddy-boda-microfono.mp4',
+      poster: weddingMicPoster,
+      title: 'En el micrófono con los novios',
+      duration: '0:16',
+      uploadDate: '2026-12-07',
+    },
+    {
+      kind: 'file',
+      src: '/videos/dj-eddy-boda-pista.mp4',
+      poster: weddingFloorPoster,
+      title: 'Todos a la pista',
+      duration: '0:17',
+      uploadDate: '2026-12-07',
     },
   ],
 } as const satisfies SiteConfig
